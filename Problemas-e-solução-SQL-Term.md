@@ -18,7 +18,9 @@ Procedimento para implementar a solução:
 
 2. Adotar *namespace*, em `tstore.ns`, para os vários grupos de termos independentes.
 
-3. Carga de termos completos (árvore) e dos termos-pai. Exemplo: "Secretaria" (termo pai), "Secretaria da Saúde" e "Secretaria de Segurança Pública". Namespaces e respectivos arquivos CSV: termsNs-jurisdicoes, termsNs-jurisabrevs, termsNs-autoridades-exe, termsNs-autoridades-jus, termsNs-autoridades-leg, termsNs-categorias. As abreviações de jurisdição ficam em separado (evita-se confusão entre abreviações canônicas e sinônimas), as abreviações de autoridade ficam no mesmo namespace (nunca são canônicas, adota-se o lexname).
+3. Carga de termos completos (árvore) e dos termos-pai. Exemplo: "Secretaria" (termo pai), "Secretaria da Saúde" e "Secretaria de Segurança Pública". 
+
+4. Separação em *namespaces* e dos respectivos arquivos CSV: termsNs-jurisdicoes, termsNs-jurisabrevs, termsNs-autoridades-exe, termsNs-autoridades-jus, termsNs-autoridades-leg, termsNs-categorias. <br/>As abreviações de jurisdição ficam em separado (evita-se confusão entre abreviações canônicas e sinônimas), as abreviações de autoridade ficam no mesmo namespace (nunca são canônicas, adota-se o lexname).
 
 
  
