@@ -5,7 +5,11 @@ Ao carregar sinônimos com  `oficial.limpa1(termo,false)` surgiu o dilema: compl
 
 A decisão foi simplificar mas remetendo a complexidade para outro módulo, de modo que o novo modelo de dados é o seguinte:
 
-* jurisdições, autoridades, e tipos de matéria são fixados de forma mínima, com apenas o `lexname` e demais variantes em JSON `kx`. A terminologia fica controlada pelo [SQL-Term](https://github.com/ppKrauss/sql-term), de modo que um ID para a base terminológica correspondente também será importante, name_id.
+* jurisdições, autoridades, e tipos de matéria são fixados de forma mínima, com apenas o `lexname`;
+
+* demais variantes de nome (incluindo `name`) ficam em cache, JSON `kx`. 
+
+* A terminologia fica controlada pelo [SQL-Term](https://github.com/ppKrauss/sql-term), de modo que um ID para a base terminológica correspondente também será importante, `name_id`.
 
 ## Problema do Diário dentro do Diário
 
