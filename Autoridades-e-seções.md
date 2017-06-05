@@ -12,16 +12,15 @@ CREATE OR REPLACE FUNCTION reset_idseq(tablename text) RETURNS pg_catalog.void A
       END;  
 $body$  LANGUAGE 'plpgsql';
 
-
-DROP TABLE cateorias_tmp;
-CREATE TABLE cateorias_tmp (
+DROP TABLE categorias_tmp;
+CREATE TABLE categorias_tmp (
   secaoDoc text,
   secretaria text,
   departamento text,
   divisao text,
   secao text
 );
-COPY cateorias_tmp FROM '/tmp/cateorias.csv' CSV HEADER;
+COPY categorias_tmp FROM '/tmp/cateorias.csv' CSV HEADER;
 
 
 DROP SCHEMA oficial CASCADE;
@@ -90,6 +89,21 @@ INSERT INTO oficial.autoridades (name,id_jurisdicao,id_pai)
   SELECT DISTINCT oficial.limpa1(departamento),2, oficial.autoridade_pai_byname(secretaria)
   FROM cateorias_tmp WHERE departamento>''
   ORDER BY 3,1
+;
+
+
+CREATE TABLE oficial.categorias (
+  id serial NOT NULL primary key,
+  name text not null,
+  level smallint, --lexname?
+  id_pai  bigint,  -- REFERENCES cateorias(id)
+  iscanonico boolean, -- NULL para "nao sei"
+  UNIQUE(id_pai,name)  
+);
+INSERT INTO oficial.categorias (name,level) 
+  SELECT DISTINCT oficial.limpa1(secaodoc),2 
+  FROM categorias_tmp 
+  WHERE secaodoc>'';
 ;
 
 ```
