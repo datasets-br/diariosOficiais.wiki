@@ -100,10 +100,26 @@ CREATE TABLE oficial.categorias (
   iscanonico boolean, -- NULL para "nao sei"
   UNIQUE(id_pai,name)  
 );
+-- nivel 1,seções do DOM-SP
 INSERT INTO oficial.categorias (name,level) 
-  SELECT DISTINCT oficial.limpa1(secaodoc),2 
+  SELECT DISTINCT oficial.limpa1(secaodoc),1
   FROM categorias_tmp 
   WHERE secaodoc>'';
 ;
 
+CREATE OR REPLACE FUNCTION oficial.categoria_pai_byname(
+	text, 
+	int DEFAULT NULL
+) RETURNS int AS $f$
+	SELECT  id 
+	FROM oficial.categorias
+	WHERE oficial.limpa1($1)=name AND ($2 IS NULL OR $2=id_pai);
+$f$  LANGUAGE SQL IMMUTABLE;
+
+-- nivel 2,seções do DOM-SP
+INSERT INTO oficial.categorias (name,level,id_pai) 
+  SELECT DISTINCT oficial.limpa1(secretaria),2, categoria_pai_byname(secaodoc)
+  FROM categorias_tmp 
+  WHERE secretaria>'';
+;
 ```
