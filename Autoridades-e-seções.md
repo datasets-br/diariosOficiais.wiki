@@ -26,9 +26,9 @@ COPY categorias_tmp FROM '/tmp/cateorias.csv' CSV HEADER;
 DROP SCHEMA oficial CASCADE;
 CREATE SCHEMA oficial;
 
-CREATE FUNCTION oficial.limpa1(text) -- falta normalizar para Iniciais maiusculas
+CREATE FUNCTION oficial.limpa1(text, boolean DEFAULT true) -- falta normalizar para Iniciais maiusculas
 RETURNS text AS $$
-   SELECT trim(regexp_replace( substring($1 from '^[^\.\(\)\/–]+' ), '\s+', ' ', 'g'));
+   SELECT trim(regexp_replace( CASE WHEN $2 THEN substring($1 from '^[^\.\(\)\/–]+' ) ELSE $1 END, '\s+', ' ', 'g'));
 $$ LANGUAGE SQL IMMUTABLE;
 
 
@@ -59,11 +59,17 @@ CREATE TABLE oficial.autoridades (
   name text not null,
   lexname text,
   iscanonico boolean, -- NULL para "nao sei"
+  canonico int, -- quando iscanonico, ID do termo preferido
   UNIQUE(lexname),  
   UNIQUE(id_jurisdicao,id_pai,name)
 );
-INSERT INTO oficial.autoridades (id,name,id_jurisdicao) VALUES 
- (1,'SECRETARIA',2)
+-- revisar
+INSERT INTO oficial.autoridades (id,name,id_jurisdicao,iscanonico) VALUES 
+ (1,'DEFINIDO',1,true),  -- geral Brasil, 
+ (2,'INDEFINIDO',2,true),
+ (10,'SECRETARIA',2,true), -- geral Brasil, 
+ (11,'SECRETARIA DA',2,false),
+ (12,'SECRETARIA DO',2,false) 
 ;
 SELECT reset_idseq('oficial.autoridades');
 
@@ -79,7 +85,7 @@ $f$  LANGUAGE SQL IMMUTABLE;
 
 -- nivel 1
 INSERT INTO oficial.autoridades (name,id_jurisdicao,id_pai) 
-  SELECT DISTINCT oficial.limpa1(secretaria),2,1 
+  SELECT DISTINCT oficial.limpa1(secretaria),2,10 
   FROM cateorias_tmp WHERE secretaria>''
   ORDER BY 1
 ;
