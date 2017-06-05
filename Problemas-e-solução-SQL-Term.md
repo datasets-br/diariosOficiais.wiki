@@ -11,6 +11,18 @@ A decisão foi simplificar mas remetendo a complexidade para outro módulo, de m
 
 * A terminologia fica controlada pelo [SQL-Term](https://github.com/ppKrauss/sql-term), de modo que um ID para a base terminológica correspondente também será importante, `name_id`.
 
+Procedimento para implementar a solução:
+
+
+1. Criar na mesma base de dados os schemas `tlib` e `tstore` de SQL-Term.
+
+2. Adotar *namespace*, em `tstore.ns`, para os vários grupos de termos independentes.
+
+3. Carga de termos completos (árvore) e dos termos-pai. Exemplo: "Secretaria" (termo pai), "Secretaria da Saúde" e "Secretaria de Segurança Pública". Namespaces e respectivos arquivos CSV: termsNs-jurisdicoes, termsNs-jurisabrevs, termsNs-autoridades-exe, termsNs-autoridades-jus, termsNs-autoridades-leg, termsNs-categorias. As abreviações de jurisdição ficam em separado (evita-se confusão entre abreviações canônicas e sinônimas), as abreviações de autoridade ficam no mesmo namespace (nunca são canônicas, adota-se o lexname).
+
+
+ 
+
 ## Problema do Diário dentro do Diário
 
 Observou-se a existência de seções  "TCM" (Tribunal de Contas do Município) dentro do DOM-SP. É uma seção do  Poder Judiciário dentro do "Diário do Poder Executivo"... Nisso todavia a decisão é direta: não se deve classificar o Diário quando ao poder emitente (tipo de autoridade), apenas quanto à jurisdição e conjunto de autoridades contempladas (no ano, fascículo ou historicamente).  Não existem regras no Brasil quando à separação estrutural em diferentes diários para os diferentes poderes, apenas uma tradição de se separar, que se observa como tendência da maioria mas não se pode adotar como restrição.
