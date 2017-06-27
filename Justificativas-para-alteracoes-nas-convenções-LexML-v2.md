@@ -1,4 +1,7 @@
 
+## ISO dos estados
+... adotar como referência ou talvez como canônica a abreviação de estado. Isso ajudaria no caso de fixar uma convenção sintática para os layers-default ("geo" abreviados por 2 letras) e os demais.
+
 ## Layers de jurisdição
 
 A convenção de jurisdição para poder associar a mapas únicos (não-repetidos).
