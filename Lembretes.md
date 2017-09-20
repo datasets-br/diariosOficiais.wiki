@@ -1,5 +1,4 @@
-
-
+* padrão GS1 que substitui o CoolURIs do W3C (que é só um informe), https://www.gs1.org/docs/gs1-smartsearch/GS1_SmartSearch_Implementation_Guideline.pdf
 ------
 
 Referências para listar autoridades:
